@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #11100f;
+  --color-bg-secondary: #1b1917;
+  --color-accent-primary: #eba487;
+  --color-accent-secondary: #f5a039;
+  --color-highlight: #de6828;
+  --color-text-main: #f5f0e9;
+  --color-text-secondary: #a8a19a;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-serif-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #11100f;
+  --bg-secondary: #1b1917;
+  --accent-primary: #eba487;
+  --accent-secondary: #f5a039;
+  --highlight: #de6828;
+  --text-main: #f5f0e9;
+  --text-secondary: #a8a19a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+}
+
+/* Custom studio scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #11100f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2724;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #de6828;
+}
+
+/* Subtle architectural viewport grid */
+.viewport-grid {
+  background-image:
+    linear-gradient(to right, rgba(235, 164, 135, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(235, 164, 135, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle film grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(241, 219, 160, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.gradient-text-sunset {
+  background: linear-gradient(135deg, #f5f0e9 0%, #f1dba0 32%, #eba487 65%, #de6828 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.font-editorial {
+  font-family: var(--font-serif-display);
+}
+
+.sunset-border-glow {
+  box-shadow:
+    0 0 0 1px rgba(235, 164, 135, 0.14),
+    0 24px 64px -16px rgba(222, 104, 40, 0.2);
+}
+
+@keyframes slow-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: slow-marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
