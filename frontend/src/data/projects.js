@@ -1,128 +1,112 @@
 export const PROJECT_CATEGORIES = [
-  'All Projects',
-  'Architecture',
-  'Interior',
-  'Exterior',
+  'All',
   '3D Modeling',
+  'Architectural',
+  'Product Visualization',
   'Environment',
+  'Lighting & Rendering',
 ];
 
 /**
  * Portfolio Projects Registry
  *
- * Replace each slot with Piyush Gawade's actual artwork renders and confirmed details.
- * Drop image files into `frontend/public/renders/` and set `coverImage`, `finalRenders`,
- * and `breakdownImages` paths (e.g. '/renders/residential-exterior-01.jpg').
- * Leave `software` empty (`[]`) unless the exact tools used for that piece are confirmed.
+ * Replace each slot with Piyush Gawade's actual renders and verified details.
+ * Drop image files into `frontend/public/images/projects/` and set `coverImage`,
+ * `finalRenders`, and `breakdownImages`. Leave `software` empty (`[]`) unless confirmed.
  */
 export const PROJECTS = [
   {
-    id: 'architecture-showcase-slot',
-    title: 'Architectural Visualization — Project 01',
-    category: 'Architecture',
+    id: 'architectural-slot',
+    title: 'Architectural Visualization — Slot 01',
+    category: 'Architectural',
+    year: null,
     isPlaceholderSlot: true,
     coverImage: null,
     motif: 'arch-pavilion',
-    palette: ['#EBA487', '#F1DBA0', '#F5A039', '#DE6828'],
+    palette: ['#D6A45F', '#B9784D', '#1C1A16', '#0B0B0A'],
     software: [],
     overview:
-      'Awaiting Piyush Gawade’s actual architectural visualization project overview and final render assets.',
-    creativeObjective:
-      'Add the confirmed architectural brief, spatial goals, and target mood for this project.',
-    modelingProcess:
-      'Document the architectural modeling workflow, CAD/reference blockout, and structural detailing.',
-    materialTexturing:
-      'Specify confirmed surface materials, PBR maps, and weathering details used in the scene.',
-    lightingSetup:
-      'Describe the daylighting, golden-hour sun angle, or interior-exterior lighting balance.',
+      'Placeholder slot ready for Piyush Gawade’s actual architectural visualization render and brief.',
+    creativeObjective: 'Add the confirmed architectural concept, mood, and spatial goals.',
+    modelingProcess: 'Document the architectural modeling workflow and structural detailing.',
+    materialTexturing: 'Specify confirmed PBR materials and surface details.',
+    lightingSetup: 'Describe the daylighting, golden-hour sun, or interior lighting rig.',
     finalRenders: [],
     breakdownImages: [],
   },
   {
-    id: 'interior-showcase-slot',
-    title: 'Interior Visualization — Project 02',
-    category: 'Interior',
-    isPlaceholderSlot: true,
-    coverImage: null,
-    motif: 'brutalist-atrium',
-    palette: ['#F1DBA0', '#EBA487', '#DE6828', '#13110F'],
-    software: [],
-    overview:
-      'Awaiting Piyush Gawade’s actual interior visualization project overview and final render assets.',
-    creativeObjective:
-      'Add the confirmed interior design mood, camera framing, and storytelling objective.',
-    modelingProcess:
-      'Document furniture, architectural millwork, and interior prop modeling details.',
-    materialTexturing:
-      'Specify wood, fabric, stone, metal, and glass material setups once confirmed.',
-    lightingSetup:
-      'Describe window portals, practical fixtures, and indirect bounce lighting.',
-    finalRenders: [],
-    breakdownImages: [],
-  },
-  {
-    id: 'exterior-showcase-slot',
-    title: 'Residential Exterior — Project 03',
-    category: 'Exterior',
-    isPlaceholderSlot: true,
-    coverImage: null,
-    motif: 'arch-pavilion',
-    palette: ['#F5A039', '#F1DBA0', '#DE6828', '#1A1411'],
-    software: [],
-    overview:
-      'Awaiting Piyush Gawade’s actual residential exterior visualization overview and final render assets.',
-    creativeObjective:
-      'Add the confirmed property visualization goals, curb appeal, and atmospheric direction.',
-    modelingProcess:
-      'Document house facade, roofing, glazing, and exterior architectural asset modeling.',
-    materialTexturing:
-      'Specify exterior plaster, brick, timber, concrete, and driveway surface details.',
-    lightingSetup:
-      'Describe sun/sky rig, warm interior window glow, and dusk/daylight setup.',
-    finalRenders: [],
-    breakdownImages: [],
-  },
-  {
-    id: 'modeling-showcase-slot',
-    title: '3D Modeling Study — Project 04',
-    category: '3D Modeling',
-    isPlaceholderSlot: true,
-    coverImage: null,
-    motif: 'mechanical-calibre',
-    palette: ['#F5A039', '#F1DBA0', '#DE6828', '#0F0D0B'],
-    software: [],
-    overview:
-      'Awaiting Piyush Gawade’s actual 3D modeling asset overview and turntable/wireframe renders.',
-    creativeObjective:
-      'Add the confirmed hard-surface or architectural asset modeling objective.',
-    modelingProcess:
-      'Document topology, edge flow, beveling, and UV unwrapping approach.',
-    materialTexturing:
-      'Specify confirmed shader and surface texture details.',
-    lightingSetup:
-      'Describe studio presentation or clay/wireframe lookdev lighting.',
-    finalRenders: [],
-    breakdownImages: [],
-  },
-  {
-    id: 'environment-showcase-slot',
-    title: 'Outdoor Environment — Project 05',
+    id: 'environment-slot',
+    title: '3D Environment Creation — Slot 02',
     category: 'Environment',
+    year: null,
     isPlaceholderSlot: true,
     coverImage: null,
     motif: 'monolith-canyon',
-    palette: ['#DE6828', '#F5A039', '#F1DBA0', '#2A1D17'],
+    palette: ['#B9784D', '#D6A45F', '#1C1A16', '#0B0B0A'],
     software: [],
     overview:
-      'Awaiting Piyush Gawade’s actual outdoor environment design overview and final render assets.',
-    creativeObjective:
-      'Add the confirmed hardscape, softscape, terrain, and atmospheric storytelling goals.',
-    modelingProcess:
-      'Document terrain sculpting, pathway/hardscape construction, and foliage placement.',
-    materialTexturing:
-      'Specify ground, stone, water, and foliage material workflows once confirmed.',
-    lightingSetup:
-      'Describe sky atmosphere, directional sun, and volumetric depth.',
+      'Placeholder slot ready for Piyush Gawade’s actual outdoor environment or landscape visualization.',
+    creativeObjective: 'Add the confirmed hardscape, softscape, and atmospheric goals.',
+    modelingProcess: 'Document terrain, architectural structures, and foliage placement.',
+    materialTexturing: 'Specify ground, stone, and organic material workflows.',
+    lightingSetup: 'Describe sky atmosphere, directional light, and depth.',
+    finalRenders: [],
+    breakdownImages: [],
+  },
+  {
+    id: 'modeling-slot',
+    title: '3D Modeling Study — Slot 03',
+    category: '3D Modeling',
+    year: null,
+    isPlaceholderSlot: true,
+    coverImage: null,
+    motif: 'mechanical-calibre',
+    palette: ['#D6A45F', '#F4F0E8', '#B9784D', '#0B0B0A'],
+    software: [],
+    overview:
+      'Placeholder slot ready for Piyush Gawade’s actual 3D modeling asset or wireframe showcase.',
+    creativeObjective: 'Add the confirmed modeling brief and geometric focus.',
+    modelingProcess: 'Document topology, edge flow, and UV unwrapping.',
+    materialTexturing: 'Specify confirmed shader and surface details.',
+    lightingSetup: 'Describe studio or clay/wireframe presentation lighting.',
+    finalRenders: [],
+    breakdownImages: [],
+  },
+  {
+    id: 'product-viz-slot',
+    title: 'Product Visualization — Slot 04',
+    category: 'Product Visualization',
+    year: null,
+    isPlaceholderSlot: true,
+    coverImage: null,
+    motif: 'studio-still-life',
+    palette: ['#D6A45F', '#B9784D', '#1C1A16', '#0B0B0A'],
+    software: [],
+    overview:
+      'Placeholder slot ready for Piyush Gawade’s actual product visualization or lookdev study.',
+    creativeObjective: 'Add the confirmed product lookdev and presentation goals.',
+    modelingProcess: 'Document sub-division modeling and surface precision.',
+    materialTexturing: 'Specify glass, metal, or tactile surface shaders.',
+    lightingSetup: 'Describe studio softbox and rim lighting setup.',
+    finalRenders: [],
+    breakdownImages: [],
+  },
+  {
+    id: 'lighting-rendering-slot',
+    title: 'Lighting & Rendering — Slot 05',
+    category: 'Lighting & Rendering',
+    year: null,
+    isPlaceholderSlot: true,
+    coverImage: null,
+    motif: 'brutalist-atrium',
+    palette: ['#D6A45F', '#A5A096', '#B9784D', '#0B0B0A'],
+    software: [],
+    overview:
+      'Placeholder slot ready for Piyush Gawade’s actual lighting & rendering exploration.',
+    creativeObjective: 'Add the confirmed lighting mood and composition brief.',
+    modelingProcess: 'Document scene blockout and architectural framing.',
+    materialTexturing: 'Specify roughness and light-response material setup.',
+    lightingSetup: 'Describe volumetric shafts, bounce light, and render pass setup.',
     finalRenders: [],
     breakdownImages: [],
   },

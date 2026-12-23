@@ -4,13 +4,11 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from '../components/Navbar';
+import ScrollProgress from '../components/ScrollProgress';
 import Hero from '../sections/Hero';
 import About from '../sections/About';
 import Expertise from '../sections/Expertise';
 import Portfolio from '../sections/Portfolio';
-import MaterialLab from '../components/MaterialLab';
-import Workflow from '../sections/Workflow';
-import Experience from '../sections/Experience';
 import Software from '../sections/Software';
 import Contact from '../sections/Contact';
 
@@ -21,9 +19,11 @@ export default function Home() {
   const mainRef = useRef(null);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const lenis = new Lenis({
-      duration: 1.15,
-      smoothWheel: true,
+      duration: prefersReduced ? 0 : 1.1,
+      smoothWheel: !prefersReduced,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
@@ -36,10 +36,11 @@ export default function Home() {
     rafId = requestAnimationFrame(raf);
 
     const ctx = gsap.context(() => {
+      if (prefersReduced) return;
       const sections = gsap.utils.toArray('main > section:not(#hero)');
       sections.forEach((sec) => {
         gsap.from(sec, {
-          y: 32,
+          y: 28,
           opacity: 0,
           duration: 0.85,
           ease: 'power3.out',
@@ -67,16 +68,14 @@ export default function Home() {
   }, [hash]);
 
   return (
-    <div ref={mainRef} className="min-h-screen bg-[#11100F] text-[#F5F0E9]">
+    <div ref={mainRef} className="min-h-screen bg-[#0B0B0A] text-[#F4F0E8]">
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
         <About />
         <Expertise />
         <Portfolio />
-        <MaterialLab />
-        <Workflow />
-        <Experience />
         <Software />
         <Contact />
       </main>

@@ -1,82 +1,95 @@
-import { useState } from 'react';
-import { PROJECTS, PROJECT_CATEGORIES } from '../data/projects';
-import ProjectCard from '../components/ProjectCard';
-import WireframeToRender from '../components/WireframeToRender';
-
-function getAsymmetricSpan(index, isAll) {
-  if (!isAll) return { spanClass: 'md:col-span-6', tall: false };
-  if (index === 0) return { spanClass: 'md:col-span-12', tall: true };
-  if (index === 1) return { spanClass: 'md:col-span-7', tall: false };
-  if (index === 2) return { spanClass: 'md:col-span-5', tall: false };
-  if (index === 3) return { spanClass: 'md:col-span-5', tall: false };
-  return { spanClass: 'md:col-span-7', tall: false };
-}
+import { useState, useRef } from 'react';
+import { Film, Volume2, VolumeX, Play, Pause } from 'lucide-react';
+import { PROJECTS } from '../data/projects';
+import PassageGallery from '../components/PassageGallery';
 
 export default function Portfolio() {
-  const [activeCategory, setActiveCategory] = useState('All Projects');
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef(null);
 
-  const isAll = activeCategory === 'All Projects';
-  const filtered = isAll ? PROJECTS : PROJECTS.filter((p) => p.category === activeCategory);
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setIsPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleMute = () => {
+    if (!videoRef.current) return;
+    videoRef.current.muted = !videoRef.current.muted;
+    setIsMuted(videoRef.current.muted);
+  };
 
   return (
     <section
       id="portfolio"
-      className="relative py-32 lg:py-44 bg-[#11100F] border-t border-white/5"
+      className="relative bg-[#0B0B0A] border-t border-[rgba(214,164,95,0.20)]"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 mb-16">
-          <div>
-            <div className="font-mono text-xs uppercase tracking-[0.24em] text-[#F5A039] mb-4">
-              Section 04 // Selected Works
-            </div>
-            <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#F5F0E9] leading-[0.98]">
-              Selected{' '}
-              <span className="font-editorial italic font-semibold gradient-text-sunset">
-                Works
-              </span>
-            </h2>
-            <p className="mt-5 text-[#A8A19A] max-w-xl text-sm sm:text-base leading-relaxed">
-              Architectural visualizations, interiors, residential exteriors, 3D modeling, and
-              outdoor environments. Select any project to open its full case study.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {PROJECT_CATEGORIES.map((category) => {
-              const active = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`px-4 py-2.5 rounded-full font-mono text-xs transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#F5A039] text-[#11100F] font-semibold shadow-[0_0_24px_rgba(245,160,57,0.35)]'
-                      : 'bg-[#1B1917] text-[#A8A19A] border border-white/10 hover:border-[#EBA487]/50 hover:text-[#F5F0E9]'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+      {/* Full-Page Selected Works Heading + Edge-to-Edge Passage Gallery */}
+      <div className="h-screen min-h-[620px] flex flex-col pt-20 sm:pt-22">
+        <div className="max-w-7xl w-full mx-auto px-6 lg:px-10 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 shrink-0">
+          <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F4F0E8] leading-[1.0]">
+            Selected{' '}
+            <span className="font-editorial italic font-semibold gradient-text-gold">
+              Works.
+            </span>
+          </h2>
+          <p className="text-[#A5A096] max-w-sm text-xs sm:text-sm leading-relaxed sm:text-right">
+            A collection of visual experiments, crafted environments, and detailed 3D
+            explorations.
+          </p>
         </div>
 
-        <WireframeToRender />
+        <div className="flex-1 w-full min-h-0">
+          <PassageGallery items={PROJECTS} />
+        </div>
+      </div>
 
-        {/* Asymmetric Editorial 12-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-8">
-          {filtered.map((project, index) => {
-            const { spanClass, tall } = getAsymmetricSpan(index, isAll);
-            return (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                spanClass={spanClass}
-                tall={tall}
-              />
-            );
-          })}
+      {/* Featured 3D Visualization Showreel */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-24">
+        <div className="rounded-2xl overflow-hidden bg-[#141310] border border-[rgba(214,164,95,0.20)] sunset-border-glow">
+          <div className="px-6 py-4 border-b border-[rgba(214,164,95,0.20)] flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-[#D6A45F]">
+              <Film className="w-4 h-4 text-[#B9784D]" />
+              3D Visualization Showreel — Piyush Gawade
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={togglePlay}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B0B0A] border border-[rgba(214,164,95,0.20)] hover:border-[#D6A45F] font-mono text-[11px] text-[#D6A45F] cursor-pointer"
+              >
+                {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                {isPlaying ? 'Pause' : 'Play'}
+              </button>
+              <button
+                type="button"
+                onClick={toggleMute}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0B0B0A] border border-[rgba(214,164,95,0.20)] hover:border-[#D6A45F] font-mono text-[11px] text-[#F4F0E8] cursor-pointer"
+              >
+                {isMuted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+                {isMuted ? 'Unmute' : 'Mute'}
+              </button>
+            </div>
+          </div>
+
+          <div className="relative aspect-[16/9] w-full bg-[#0B0B0A]">
+            <video
+              ref={videoRef}
+              src="/images/video.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>

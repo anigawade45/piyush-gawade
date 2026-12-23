@@ -1,129 +1,105 @@
-import { Box, Sun, Palette, Building2, Trees, Clapperboard } from 'lucide-react';
-
-const DISCIPLINES = [
+const SERVICES = [
   {
     number: '01',
     title: '3D Modeling',
-    icon: Box,
-    accent: '#F1DBA0',
-    description: 'Detailed architectural and object modeling.',
-    deliverables: ['Wireframe Topology', 'Hard-Surface Assets', 'Architectural Structures'],
+    description:
+      'Creating detailed three-dimensional objects and assets with precision and attention to form.',
+    accent: '#D6A45F',
     visual: 'wireframe-villa',
   },
   {
     number: '02',
-    title: 'Lighting & Rendering',
-    icon: Sun,
-    accent: '#F5A039',
-    description: 'Realistic lighting and professional rendering.',
-    deliverables: ['Daylight & Golden Hour', 'Cycles / Corona / Octane', 'ACEScg Pipeline'],
-    visual: 'lighting-panorama',
-  },
-  {
-    number: '03',
-    title: 'Texturing & Materials',
-    icon: Palette,
-    accent: '#EBA487',
-    description: 'Realistic materials and surface details.',
-    deliverables: ['Substance 3D Painter', 'PBR Roughness & Bump', 'Micro-Surface Wear'],
-    visual: 'material-sphere',
-  },
-  {
-    number: '04',
     title: 'Architectural Visualization',
-    icon: Building2,
-    accent: '#DE6828',
-    description: 'Residential and property visualization.',
-    deliverables: ['Hillside & Luxury Villas', 'Interior & Exterior', 'CAD-to-Render'],
+    description:
+      'Visualizing architectural concepts and spaces through compelling 3D compositions.',
+    accent: '#B9784D',
     visual: 'hillside-villa',
   },
   {
-    number: '05',
-    title: 'Environment Design',
-    icon: Trees,
-    accent: '#F1DBA0',
-    description: 'Hardscape, softscape and outdoor environments.',
-    deliverables: ['Hardscape & Pathways', 'Foliage & Softscape', 'Terrain & Courtyards'],
-    visual: 'outdoor-env',
+    number: '03',
+    title: 'Lighting & Rendering',
+    description:
+      'Creating realistic lighting setups and high-quality renders with cinematic depth.',
+    accent: '#D6A45F',
+    visual: 'lighting-panorama',
   },
   {
-    number: '06',
-    title: '3D Scene Creation',
-    icon: Clapperboard,
-    accent: '#F5A039',
-    description: 'Composition, atmosphere and visual storytelling.',
-    deliverables: ['Camera Framing', 'Volumetric Atmosphere', 'Cinematic Mood'],
-    visual: 'scene-story',
+    number: '04',
+    title: 'Texturing & Materials',
+    description:
+      'Building realistic material surfaces with attention to detail, texture, and physical properties.',
+    accent: '#B9784D',
+    visual: 'material-sphere',
+  },
+  {
+    number: '05',
+    title: '3D Environment Creation',
+    description: 'Designing immersive environments and visually engaging scenes.',
+    accent: '#D6A45F',
+    visual: 'outdoor-env',
   },
 ];
 
-function CardVisual({ type, accent }) {
+function ArtworkPreview({ type, accent }) {
   return (
-    <div className="relative h-36 w-full overflow-hidden rounded-xl bg-[#0B0A09] border border-white/10">
-      <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice" className="w-full h-full">
+    <div className="relative h-44 w-full overflow-hidden rounded-xl bg-[#0B0B0A] border border-[rgba(214,164,95,0.16)]">
+      <svg
+        viewBox="0 0 400 180"
+        preserveAspectRatio="xMidYMid slice"
+        className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
+      >
         <defs>
-          <linearGradient id={`grad-${type}`} x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id={`svc-${type}`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor={accent} stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#0B0A09" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#0B0B0A" stopOpacity="0.96" />
           </linearGradient>
         </defs>
-        <rect width="400" height="160" fill={`url(#grad-${type})`} />
+        <rect width="400" height="180" fill={`url(#svc-${type})`} />
 
         {type === 'wireframe-villa' && (
-          <g stroke={accent} strokeWidth="1" fill="none" opacity="0.8">
-            <polygon points="70,120 70,65 185,40 320,65 320,120" />
-            <polyline points="70,65 185,90 320,65" />
-            <line x1="185" y1="40" x2="185" y2="120" />
-            <rect x="110" y="85" width="45" height="35" opacity="0.65" />
-            <rect x="225" y="80" width="60" height="40" opacity="0.65" />
-            <line x1="20" y1="120" x2="380" y2="120" strokeOpacity="0.35" />
-          </g>
-        )}
-
-        {type === 'lighting-panorama' && (
-          <g>
-            <circle cx="290" cy="48" r="34" fill={accent} opacity="0.45" />
-            <circle cx="290" cy="48" r="16" fill="#FFF3DC" opacity="0.9" />
-            <polygon points="290,48 90,160 220,160" fill={accent} opacity="0.16" />
-            <rect x="0" y="118" width="400" height="42" fill="#13110F" />
-            <rect x="85" y="75" width="75" height="43" fill="#1B1815" stroke={accent} strokeOpacity="0.4" />
-          </g>
-        )}
-
-        {type === 'material-sphere' && (
-          <g>
-            <circle cx="200" cy="80" r="46" fill="#1B1815" stroke={accent} strokeWidth="1.5" />
-            <ellipse cx="184" cy="64" rx="16" ry="10" fill={accent} opacity="0.4" transform="rotate(-25 184 64)" />
-            <path d="M158 92 Q200 112 242 86" fill="none" stroke={accent} strokeWidth="1" opacity="0.55" />
-            <line x1="60" y1="130" x2="340" y2="130" stroke={accent} strokeOpacity="0.25" />
+          <g stroke={accent} strokeWidth="1" fill="none" opacity="0.82">
+            <polygon points="70,135 70,70 190,42 330,70 330,135" />
+            <polyline points="70,70 190,98 330,70" />
+            <line x1="190" y1="42" x2="190" y2="135" />
+            <rect x="110" y="94" width="46" height="41" opacity="0.65" />
+            <rect x="230" y="88" width="64" height="47" opacity="0.65" />
           </g>
         )}
 
         {type === 'hillside-villa' && (
           <g>
-            <path d="M0 125 Q130 95 250 118 T400 105 L400 160 L0 160 Z" fill="#181411" />
-            <rect x="115" y="58" width="170" height="14" fill={accent} opacity="0.85" />
-            <rect x="135" y="72" width="130" height="42" fill="#1F1A16" stroke={accent} strokeOpacity="0.4" />
-            <rect x="155" y="80" width="52" height="26" fill={accent} opacity="0.35" />
+            <path d="M0 138 Q135 104 255 128 T400 116 L400 180 L0 180 Z" fill="#1C1A16" />
+            <rect x="110" y="64" width="180" height="14" fill={accent} opacity="0.88" />
+            <rect x="132" y="78" width="136" height="48" fill="#141310" stroke={accent} strokeOpacity="0.4" />
+            <rect x="155" y="88" width="56" height="28" fill={accent} opacity="0.35" />
+          </g>
+        )}
+
+        {type === 'lighting-panorama' && (
+          <g>
+            <circle cx="290" cy="54" r="38" fill={accent} opacity="0.42" />
+            <circle cx="290" cy="54" r="16" fill="#F4F0E8" opacity="0.92" />
+            <polygon points="290,54 85,180 230,180" fill={accent} opacity="0.16" />
+            <rect x="0" y="132" width="400" height="48" fill="#141310" />
+            <rect x="85" y="84" width="80" height="48" fill="#1C1A16" stroke={accent} strokeOpacity="0.4" />
+          </g>
+        )}
+
+        {type === 'material-sphere' && (
+          <g>
+            <circle cx="200" cy="90" r="52" fill="#1C1A16" stroke={accent} strokeWidth="1.5" />
+            <ellipse cx="182" cy="70" rx="18" ry="11" fill={accent} opacity="0.42" transform="rotate(-25 182 70)" />
+            <path d="M154 102 Q200 124 246 96" fill="none" stroke={accent} strokeWidth="1" opacity="0.55" />
           </g>
         )}
 
         {type === 'outdoor-env' && (
           <g>
-            <path d="M0 115 Q180 85 400 115 L400 160 L0 160 Z" fill="#171411" />
-            <polygon points="150,160 250,160 225,110 175,110" fill={accent} opacity="0.3" />
-            <circle cx="95" cy="95" r="22" fill={accent} opacity="0.22" stroke={accent} strokeOpacity="0.45" />
-            <circle cx="305" cy="90" r="26" fill={accent} opacity="0.22" stroke={accent} strokeOpacity="0.45" />
-            <rect x="180" y="76" width="40" height="34" fill="#1F1A16" stroke={accent} strokeOpacity="0.5" />
-          </g>
-        )}
-
-        {type === 'scene-story' && (
-          <g>
-            <rect x="40" y="24" width="320" height="112" fill="none" stroke={accent} strokeOpacity="0.3" strokeDasharray="6 4" />
-            <circle cx="255" cy="62" r="24" fill={accent} opacity="0.35" />
-            <polygon points="90,136 145,62 195,136" fill="#1D1814" stroke={accent} strokeOpacity="0.45" />
-            <polygon points="180,136 228,78 280,136" fill="#14110F" stroke={accent} strokeOpacity="0.3" />
+            <path d="M0 126 Q180 94 400 126 L400 180 L0 180 Z" fill="#1C1A16" />
+            <polygon points="145,180 255,180 228,120 172,120" fill={accent} opacity="0.3" />
+            <circle cx="95" cy="105" r="24" fill={accent} opacity="0.22" stroke={accent} strokeOpacity="0.45" />
+            <circle cx="305" cy="100" r="28" fill={accent} opacity="0.22" stroke={accent} strokeOpacity="0.45" />
+            <rect x="180" y="84" width="40" height="36" fill="#141310" stroke={accent} strokeOpacity="0.5" />
           </g>
         )}
       </svg>
@@ -131,70 +107,44 @@ function CardVisual({ type, accent }) {
   );
 }
 
-export default function Specializations() {
+export default function Expertise() {
   return (
     <section
       id="expertise"
-      className="relative py-24 lg:py-32 bg-[#0E0C0A] border-t border-white/5 viewport-grid"
+      className="relative py-28 lg:py-36 bg-[#0B0B0A] border-t border-[rgba(214,164,95,0.20)] viewport-grid"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
         <div className="max-w-2xl mb-14">
-          <div className="font-mono text-xs uppercase tracking-[0.22em] text-[#EBA487] mb-3">
-            Expertise &amp; Services
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F5EFE6]">
-            Six Pillars of <span className="gradient-text-sunset">3D Craft</span>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F4F0E8] leading-[1.04]">
+            Where Art Meets{' '}
+            <span className="font-editorial italic font-semibold gradient-text-gold">
+              Precision.
+            </span>
           </h2>
-          <p className="mt-4 text-[#9E9389] text-sm sm:text-base leading-relaxed">
-            Built for architectural visualization studios, animation teams, and creative agencies
-            seeking reliable, art-directed 3D execution from blockout to final grade.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {DISCIPLINES.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.number}
-                className="group relative p-6 rounded-2xl bg-[#13110F]/95 border border-white/10 hover:border-[#F5A039]/50 transition-all duration-300 flex flex-col justify-between gap-5 hover:-translate-y-1"
-              >
-                <div className="space-y-4">
-                  <CardVisual type={item.visual} accent={item.accent} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+          {SERVICES.map((service, index) => (
+            <article
+              key={service.number}
+              className={`studio-card group p-6 rounded-2xl hover:-translate-y-1 flex flex-col justify-between gap-5 ${
+                index < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+              }`}
+            >
+              <div className="space-y-4">
+                <ArtworkPreview type={service.visual} accent={service.accent} />
 
-                  <div className="flex items-center justify-between pt-1">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#1B1815] border border-white/10 group-hover:scale-105 transition-transform"
-                        style={{ color: item.accent }}
-                      >
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <h3 className="font-display text-lg sm:text-xl font-bold text-[#F5EFE6]">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <span className="font-mono text-xs text-[#9E9389] group-hover:text-[#F1DBA0] transition-colors">
-                      /{item.number}
-                    </span>
-                  </div>
-
-                  <p className="text-sm text-[#9E9389] leading-relaxed">{item.description}</p>
+                <div className="flex items-center justify-between pt-1">
+                  <h3 className="font-display text-xl font-bold text-[#F4F0E8] group-hover:text-[#D6A45F] transition-colors">
+                    {service.title}
+                  </h3>
+                  <span className="font-mono text-xs text-[#D6A45F]">{service.number}.</span>
                 </div>
 
-                <div className="pt-4 border-t border-white/5 flex flex-wrap gap-2">
-                  {item.deliverables.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-md bg-[#1B1815] font-mono text-[11px] text-[#F1DBA0]/85"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-sm text-[#A5A096] leading-relaxed">{service.description}</p>
               </div>
-            );
-          })}
+            </article>
+          ))}
         </div>
       </div>
     </section>

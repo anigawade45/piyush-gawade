@@ -1,42 +1,53 @@
+import blenderIcon from '../assets/tools/blender.svg';
+import mayaIcon from '../assets/tools/maya.svg';
+import substancePainterIcon from '../assets/tools/substance-painter.svg';
+import photoshopIcon from '../assets/tools/photoshop.svg';
+import zbrushIcon from '../assets/tools/zbrush.svg';
+
 export const SOFTWARE_LIST = [
   {
     name: 'Blender',
     role: '3D Modeling · Lighting · Rendering',
-    accent: '#F5A039',
+    accent: '#D6A45F',
     badge: '3D Suite',
+    icon: blenderIcon,
   },
   {
     name: 'Autodesk Maya',
     role: 'Modeling · Scene Assembly',
-    accent: '#EBA487',
+    accent: '#B9784D',
     badge: 'Production',
+    icon: mayaIcon,
   },
   {
     name: 'Substance Painter',
     role: 'PBR Texturing · Surface Detail',
-    accent: '#DE6828',
+    accent: '#D6A45F',
     badge: 'Texturing',
+    icon: substancePainterIcon,
   },
   {
     name: 'Adobe Photoshop',
     role: 'Post-Processing · Look Enhancement',
-    accent: '#F1DBA0',
+    accent: '#B9784D',
     badge: '2D / Post',
+    icon: photoshopIcon,
   },
   {
     name: 'ZBrush',
     role: 'Digital Sculpting · Fine Detail',
-    accent: '#F5A039',
+    accent: '#D6A45F',
     badge: 'Sculpting',
+    icon: zbrushIcon,
   },
 ];
 
 export const CAPABILITIES = [
-  '3D Modeling',
   'Communication',
-  'Teamwork',
+  'Team Work',
+  'Good Leadership Skill',
+  'Smart Work',
   'Creative Thinking',
-  'Leadership',
 ];
 
 export const LANGUAGES = ['English', 'Hindi', 'Marathi'];

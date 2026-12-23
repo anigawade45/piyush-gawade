@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-primary: #11100f;
-  --color-bg-secondary: #1b1917;
-  --color-accent-primary: #eba487;
-  --color-accent-secondary: #f5a039;
-  --color-highlight: #de6828;
-  --color-text-main: #f5f0e9;
-  --color-text-secondary: #a8a19a;
+  --color-bg-primary: #0b0b0a;
+  --color-bg-secondary: #141310;
+  --color-surface: #1c1a16;
+  --color-accent-primary: #d6a45f;
+  --color-accent-secondary: #b9784d;
+  --color-text-main: #f4f0e8;
+  --color-text-secondary: #a5a096;
 
   --font-display: "Space Grotesk", system-ui, sans-serif;
   --font-serif-display: "Cormorant Garamond", Georgia, serif;
@@ -17,13 +17,14 @@
 
 :root {
   color-scheme: dark;
-  --bg-primary: #11100f;
-  --bg-secondary: #1b1917;
-  --accent-primary: #eba487;
-  --accent-secondary: #f5a039;
-  --highlight: #de6828;
-  --text-main: #f5f0e9;
-  --text-secondary: #a8a19a;
+  --bg-primary: #0b0b0a;
+  --bg-secondary: #141310;
+  --surface: #1c1a16;
+  --accent-primary: #d6a45f;
+  --accent-secondary: #b9784d;
+  --text-main: #f4f0e8;
+  --text-secondary: #a5a096;
+  --border-gold: rgba(214, 164, 95, 0.2);
 }
 
 html {
@@ -46,34 +47,41 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #11100f;
+  background: #0b0b0a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b2724;
+  background: #2b2720;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #de6828;
+  background: #d6a45f;
 }
 
 /* Subtle architectural viewport grid */
 .viewport-grid {
   background-image:
-    linear-gradient(to right, rgba(235, 164, 135, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(235, 164, 135, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(214, 164, 95, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 164, 95, 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
-/* Subtle film grain overlay */
+/* Fine grain texture */
 .film-grain {
-  background-image: radial-gradient(rgba(241, 219, 160, 0.05) 1px, transparent 0);
+  background-image: radial-gradient(rgba(214, 164, 95, 0.05) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
+.gradient-text-gold {
+  background: linear-gradient(135deg, #f4f0e8 0%, #d6a45f 55%, #b9784d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .gradient-text-sunset {
-  background: linear-gradient(135deg, #f5f0e9 0%, #f1dba0 32%, #eba487 65%, #de6828 100%);
+  background: linear-gradient(135deg, #f4f0e8 0%, #d6a45f 55%, #b9784d 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -83,10 +91,71 @@ body {
   font-family: var(--font-serif-display);
 }
 
+.luxury-border {
+  border-color: rgba(214, 164, 95, 0.2);
+}
+
 .sunset-border-glow {
   box-shadow:
-    0 0 0 1px rgba(235, 164, 135, 0.14),
-    0 24px 64px -16px rgba(222, 104, 40, 0.2);
+    0 0 0 1px rgba(214, 164, 95, 0.22),
+    0 24px 64px -16px rgba(185, 120, 77, 0.2);
+}
+
+/* Signature 3D Viewport / Studio Card with corner accent ticks */
+.studio-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(28, 26, 22, 0.92) 0%, rgba(20, 19, 16, 0.96) 100%);
+  border: 1px solid rgba(214, 164, 95, 0.18);
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.studio-card::before,
+.studio-card::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.studio-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #d6a45f;
+  border-left: 2px solid #d6a45f;
+  border-top-left-radius: 0.75rem;
+}
+
+.studio-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid #b9784d;
+  border-right: 2px solid #b9784d;
+  border-bottom-right-radius: 0.75rem;
+}
+
+.studio-card:hover {
+  border-color: rgba(214, 164, 95, 0.48);
+  box-shadow:
+    0 20px 50px -20px rgba(214, 164, 95, 0.22),
+    inset 0 1px 0 rgba(244, 240, 232, 0.06);
+}
+
+.studio-card:hover::before,
+.studio-card:hover::after {
+  opacity: 1;
+}
+
+/* Soft radial studio key-light backdrop glow */
+.studio-ambient-glow {
+  background:
+    radial-gradient(ellipse 55% 45% at 72% 42%, rgba(214, 164, 95, 0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 22% 75%, rgba(185, 120, 77, 0.06) 0%, transparent 60%);
 }
 
 @keyframes slow-marquee {
@@ -101,9 +170,164 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: slow-marquee 32s linear infinite;
+  animation: slow-marquee 44s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
+
+/* Smooth transition when flipping the 3D Light/Dark wall switch */
+html,
+body,
+section,
+header,
+footer {
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* =========================================================
+   LIGHT MODE — Warm Architectural Gallery (Alabaster & Gold)
+   ========================================================= */
+html.light {
+  color-scheme: light;
+  --bg-primary: #f5f1ea;
+  --bg-secondary: #ece6dc;
+  --surface: #ffffff;
+  --text-main: #181613;
+  --text-secondary: #5c554c;
+  --border-gold: rgba(154, 107, 47, 0.25);
+}
+
+html.light body {
+  background-color: #f5f1ea;
+  color: #181613;
+}
+
+/* Primary & secondary dark surface overrides */
+html.light .bg-\[\#0B0B0A\],
+html.light .bg-\[\#0B0B0A\]\/80,
+html.light .bg-\[\#0B0B0A\]\/88,
+html.light .bg-\[\#0B0B0A\]\/90,
+html.light .bg-\[\#0B0B0A\]\/92,
+html.light .bg-\[\#0B0B0A\]\/65,
+html.light .bg-\[\#0B0B0A\]\/60 {
+  background-color: #f5f1ea !important;
+}
+
+html.light .bg-\[\#141310\],
+html.light .bg-\[\#141310\]\/70,
+html.light .bg-\[\#141310\]\/85,
+html.light .bg-\[\#141310\]\/88,
+html.light .bg-\[\#141310\]\/90,
+html.light .bg-\[\#141310\]\/95 {
+  background-color: #ece6dc !important;
+}
+
+html.light .bg-\[\#1C1A16\],
+html.light .bg-\[\#1C1A16\]\/70 {
+  background-color: #faf7f2 !important;
+}
+
+/* Text color overrides */
+html.light .text-\[\#F4F0E8\],
+html.light .text-\[\#F5EFE6\],
+html.light .text-\[\#F5F0E9\] {
+  color: #181613 !important;
+}
+
+html.light .text-\[\#A5A096\],
+html.light .text-\[\#9E9389\],
+html.light .text-\[\#A8A19A\] {
+  color: #5c554c !important;
+}
+
+html.light .text-\[\#D6A45F\] {
+  color: #9a6b2f !important;
+}
+
+html.light .text-\[\#B9784D\] {
+  color: #8f5630 !important;
+}
+
+/* Border & divider overrides */
+html.light [class*="border-[rgba(214,164,95"] {
+  border-color: rgba(154, 107, 47, 0.24) !important;
+}
+
+html.light .border-white\/15,
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/5 {
+  border-color: rgba(24, 22, 19, 0.14) !important;
+}
+
+/* Studio card in light mode */
+html.light .studio-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 236, 226, 0.92) 100%) !important;
+  border-color: rgba(154, 107, 47, 0.22) !important;
+  box-shadow: 0 12px 32px -18px rgba(24, 22, 19, 0.14);
+}
+
+html.light .studio-card:hover {
+  border-color: rgba(154, 107, 47, 0.55) !important;
+  box-shadow: 0 20px 44px -18px rgba(154, 107, 47, 0.25);
+}
+
+/* Keep primary gold buttons crisp dark ink */
+html.light .bg-\[\#D6A45F\],
+html.light .from-\[\#D6A45F\] {
+  color: #0b0b0a !important;
+}
+
+/* Gradient headline in light mode */
+html.light .gradient-text-gold,
+html.light .gradient-text-sunset {
+  background: linear-gradient(135deg, #181613 0%, #9a6b2f 55%, #8f5630 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero readability gradient in light mode */
+html.light .hero-readability-gradient {
+  background: linear-gradient(
+    to right,
+    rgba(245, 241, 234, 0.94) 0%,
+    rgba(245, 241, 234, 0.65) 55%,
+    transparent 100%
+  ) !important;
+}
+
+html.light .hero-bottom-gradient {
+  background: linear-gradient(
+    to top,
+    #ece6dc 0%,
+    rgba(245, 241, 234, 0.8) 55%,
+    transparent 100%
+  ) !important;
+}
+
+/* Scrollbar in light mode */
+html.light ::-webkit-scrollbar-track {
+  background: #ece6dc;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #c7bdb0;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #9a6b2f;
 }

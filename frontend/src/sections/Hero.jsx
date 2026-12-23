@@ -1,8 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import gsap from 'gsap';
-import { ArrowDownRight, Box, Eye, Grid, Sparkles, Mail } from 'lucide-react';
-import HeroScene from '../three/HeroScene';
+import { ArrowDownRight, Box, Grid, Sparkles } from 'lucide-react';
 import MagneticButton from '../components/MagneticButton';
+import CalendarRoleFlip from '../components/CalendarRoleFlip';
+
+const HeroScene = lazy(() => import('../three/HeroScene'));
 
 const VIEWPORT_MODES = [
   { id: 'lit', label: 'Lit Render', icon: Sparkles },
@@ -13,23 +15,26 @@ const VIEWPORT_MODES = [
 const SPECIALTIES = [
   '3D Modeling',
   '3D Visualization',
+  'Lighting and Rendering',
+  'Texturing and Materials',
   'Architectural Visualization',
-  'Lighting & Rendering',
-  'Texturing & Materials',
   '3D Environment Creation',
 ];
 
 export default function Hero() {
-  const [viewMode, setViewMode] = useState('lit');
+  const [viewMode, setViewMode] = useState('wireframe');
   const contentRef = useRef(null);
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
     const ctx = gsap.context(() => {
       gsap.from('.hero-stagger', {
-        y: 30,
+        y: 20,
         opacity: 0,
-        duration: 0.95,
-        stagger: 0.09,
+        duration: 0.75,
+        stagger: 0.1,
         ease: 'power3.out',
       });
     }, contentRef);
@@ -39,28 +44,21 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-between pt-24 pb-8 overflow-hidden bg-[#0B0A09]"
+      className="relative min-h-[100svh] lg:h-screen lg:min-h-[640px] flex flex-col justify-between pt-20 sm:pt-22 pb-0 overflow-hidden bg-[#0B0B0A]"
     >
-      {/* Real-time 3D WebGL Viewport */}
-      <HeroScene viewMode={viewMode} />
+      {/* Lazy-Loaded Real-Time 3D WebGL Viewport */}
+      <Suspense fallback={<div className="absolute inset-0 bg-[#0B0B0A]" />}>
+        <HeroScene viewMode={viewMode} />
+      </Suspense>
 
-      {/* Subtle radial readability gradient on the left side & smooth bottom dissolve into About */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B0A09]/92 via-[#0B0A09]/60 to-transparent pointer-events-none z-[1]" />
-      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#0E0C0A] via-[#0B0A09]/80 to-transparent pointer-events-none z-[1]" />
+      {/* Soft studio key-light ambient glow & readability gradient */}
+      <div className="absolute inset-0 studio-ambient-glow pointer-events-none z-[1]" />
+      <div className="hero-readability-gradient absolute inset-0 bg-gradient-to-r from-[#0B0B0A]/94 via-[#0B0B0A]/62 to-transparent pointer-events-none z-[1]" />
+      <div className="hero-bottom-gradient absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#141310] via-[#0B0B0A]/80 to-transparent pointer-events-none z-[1]" />
 
-      {/* Top HUD Telemetry Bar */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-4">
-        <div className="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#141210]/85 backdrop-blur-md border border-[#F1DBA0]/20 font-mono text-[11px] text-[#F1DBA0] tracking-wider">
-          <span className="w-2 h-2 rounded-full bg-[#F5A039] animate-pulse" />
-          AVAILABLE FOR SELECT PROJECTS
-        </div>
-
-        {/* Interactive 3D Viewport Shading Switcher */}
-        <div className="hero-stagger flex items-center gap-1 p-1 rounded-full bg-[#141210]/85 backdrop-blur-md border border-white/10">
-          <span className="hidden sm:inline-flex items-center gap-1.5 pl-2.5 pr-1 font-mono text-[10px] text-[#9E9389] uppercase">
-            <Eye className="w-3 h-3 text-[#F5A039]" />
-            Viewport
-          </span>
+      {/* Top Right Compact Mode Switcher */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-10 flex items-center justify-center sm:justify-end">
+        <div className="hero-stagger flex items-center gap-0.5 p-1 rounded-full bg-[#141310]/88 backdrop-blur-md border border-[rgba(214,164,95,0.20)]">
           {VIEWPORT_MODES.map((mode) => {
             const Icon = mode.icon;
             const active = viewMode === mode.id;
@@ -68,11 +66,12 @@ export default function Hero() {
               <button
                 key={mode.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setViewMode(mode.id)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#F5A039] text-[#0B0A09] font-semibold'
-                    : 'text-[#9E9389] hover:text-[#F5EFE6]'
+                    ? 'bg-[#D6A45F] text-[#0B0B0A] font-semibold'
+                    : 'text-[#A5A096] hover:text-[#F4F0E8]'
                 }`}
               >
                 <Icon className="w-3 h-3" />
@@ -84,87 +83,82 @@ export default function Hero() {
       </div>
 
       {/* Main Hero Editorial Content */}
-      <div ref={contentRef} className="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-10 my-auto py-10">
-        <div className="max-w-2xl space-y-5">
-          <div className="hero-stagger inline-flex items-center gap-3 font-mono text-xs sm:text-sm uppercase tracking-[0.26em] text-[#EBA487]">
-            <span className="w-8 h-[1px] bg-[#DE6828]" />
-            PIYUSH GAWADE
+      <div
+        ref={contentRef}
+        className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 my-auto py-8 sm:py-6"
+      >
+        <div className="max-w-[580px] flex flex-col items-start">
+          {/* Role Label */}
+          <div className="hero-stagger flex items-center gap-3 mb-3.5">
+            <span className="w-8 h-px bg-[#B9784D]" />
+            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-[#D6A45F]">
+              3D Visualization Artist
+            </span>
           </div>
 
-          <h1 className="hero-stagger font-display text-5xl sm:text-6xl lg:text-[5rem] font-bold leading-[0.98] tracking-tight text-[#F5F0E9]">
-            Crafting Worlds{' '}
-            <span className="font-editorial italic font-semibold gradient-text-sunset">
-              Through 3D
+          {/* Greeting Heading */}
+          <h1 className="hero-stagger font-display font-bold text-[clamp(2.5rem,4.8vw,4.1rem)] leading-[1.0] tracking-[-0.04em] text-[#F4F0E8]">
+            Hi, I&apos;m Piyush.
+            <span className="block mt-0.5 font-editorial italic font-medium text-[#A5A096] tracking-[-0.015em]">
+              I am a
             </span>
           </h1>
 
-          <p className="hero-stagger text-base sm:text-lg text-[#A8A19A] leading-relaxed max-w-xl">
-            3D Visualization Artist specializing in modeling, lighting and photorealistic rendering.
+          {/* Spiral-Bound Calendar Flipping Roles */}
+          <div className="hero-stagger mt-4 w-full">
+            <CalendarRoleFlip />
+          </div>
+
+          {/* Description */}
+          <p className="hero-stagger mt-6 max-w-[470px] text-sm sm:text-[15px] leading-[1.7] text-[#A5A096]">
+            Transforming creative ideas into immersive visual experiences through precision
+            modeling, cinematic lighting, and photorealistic rendering.
           </p>
 
-          {/* Primary Actions with Magnetic Cursor Physics */}
-          <div className="hero-stagger flex flex-wrap items-center gap-4 pt-3">
+          {/* CTA Buttons */}
+          <div className="hero-stagger flex flex-wrap items-center gap-3 mt-6">
             <MagneticButton
               href="#portfolio"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#F5A039] to-[#DE6828] text-[#0B0A09] font-semibold text-xs sm:text-sm tracking-wider uppercase hover:brightness-110 transition-all shadow-[0_10px_35px_-10px_rgba(222,104,40,0.65)]"
+              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full bg-gradient-to-r from-[#D6A45F] to-[#B9784D] text-[#0B0B0A] font-semibold text-xs tracking-wider uppercase hover:brightness-110 transition-all duration-300"
             >
               Explore My Work
               <ArrowDownRight className="w-4 h-4" />
             </MagneticButton>
             <MagneticButton
               href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#141210]/85 backdrop-blur-md border border-[#F1DBA0]/25 text-[#F5EFE6] hover:border-[#F5A039] hover:text-[#F1DBA0] font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all"
+              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full border border-white/15 bg-white/[0.025] text-[#F4F0E8] font-medium text-xs tracking-wider uppercase hover:border-[#D6A45F]/60 hover:text-[#D6A45F] transition-all duration-300"
             >
               Let&apos;s Connect
             </MagneticButton>
           </div>
 
           {/* Social Links */}
-          <div className="hero-stagger flex flex-wrap items-center gap-5 pt-4">
+          <div className="hero-stagger flex items-center gap-6 mt-5 pt-4 border-t border-white/[0.08] w-full max-w-[260px]">
             <a
               href="https://www.linkedin.com/in/piyush-gawade-78164b266/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-xs text-[#9E9389] hover:text-[#F1DBA0] transition-colors"
+              className="font-mono text-[11px] text-[#A5A096] hover:text-[#D6A45F] transition-colors"
             >
-              <svg className="w-4 h-4 text-[#EBA487]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect width="4" height="12" x="2" y="9" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-              LinkedIn
+              LinkedIn ↗
             </a>
             <a
               href="mailto:gawadepiyush07@gmail.com"
-              className="inline-flex items-center gap-2 font-mono text-xs text-[#9E9389] hover:text-[#F1DBA0] transition-colors"
+              className="font-mono text-[11px] text-[#A5A096] hover:text-[#D6A45F] transition-colors"
             >
-              <Mail className="w-4 h-4 text-[#F5A039]" />
-              Email
-            </a>
-            <a
-              href="https://www.instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-xs text-[#9E9389] hover:text-[#F1DBA0] transition-colors"
-            >
-              <svg className="w-4 h-4 text-[#DE6828]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
-              Instagram
+              Email ↗
             </a>
           </div>
         </div>
       </div>
 
-      {/* Bottom Specialization Marquee */}
-      <div className="relative z-10 border-y border-white/10 bg-[#0B0A09]/70 backdrop-blur-md py-3 overflow-hidden">
-        <div className="animate-marquee font-mono text-xs uppercase tracking-[0.22em] text-[#9E9389] flex items-center gap-8">
+      {/* Bottom Specialization Marquee (Subtle & Reduced-Motion Safe) */}
+      <div className="relative z-10 border-t border-[rgba(214,164,95,0.16)] bg-[#0B0B0A]/80 backdrop-blur-md py-2.5 overflow-hidden">
+        <div className="animate-marquee font-mono text-[11px] uppercase tracking-[0.18em] text-[#A5A096]/85 flex items-center gap-8">
           {[...SPECIALTIES, ...SPECIALTIES, ...SPECIALTIES].map((spec, idx) => (
             <span key={idx} className="flex items-center gap-8 whitespace-nowrap">
-              <span className="hover:text-[#F1DBA0] transition-colors">{spec}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#DE6828]" />
+              <span className="hover:text-[#D6A45F] transition-colors">{spec}</span>
+              <span className="w-1 h-1 rounded-full bg-[#B9784D]/80" />
             </span>
           ))}
         </div>

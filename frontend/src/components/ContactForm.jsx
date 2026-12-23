@@ -3,11 +3,10 @@ import { Send, CheckCircle2 } from 'lucide-react';
 
 const PROJECT_TYPES = [
   'Architectural Visualization',
-  'Interior Visualization',
-  'Exterior Visualization',
   '3D Modeling',
-  'Environment Design',
-  'Studio Role / Retainer',
+  'Product Visualization',
+  '3D Environment Creation',
+  'Lighting & Rendering',
 ];
 
 export default function ContactForm() {
@@ -26,27 +25,43 @@ export default function ContactForm() {
   };
 
   if (submitted) {
+    const mailtoSubject = encodeURIComponent(`[Portfolio Enquiry] ${selectedType} — ${formData.name}`);
+    const mailtoBody = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\nProject Type: ${selectedType}\nBudget: ${formData.budget || 'Not specified'}\n\nMessage:\n${formData.message}`
+    );
+
     return (
       <div className="py-12 text-center space-y-4">
-        <div className="w-14 h-14 rounded-full bg-[#F5A039]/15 border border-[#F5A039]/40 flex items-center justify-center mx-auto text-[#F5A039]">
+        <div className="w-14 h-14 rounded-full bg-[#D6A45F]/15 border border-[rgba(214,164,95,0.40)] flex items-center justify-center mx-auto text-[#D6A45F]">
           <CheckCircle2 className="w-7 h-7" />
         </div>
-        <h3 className="font-display text-2xl font-bold text-[#F5EFE6]">Message Received</h3>
-        <p className="text-sm text-[#9E9389] max-w-md mx-auto">
-          Thank you, <span className="text-[#F1DBA0]">{formData.name || 'there'}</span>. Your{' '}
-          <span className="text-[#EBA487]">{selectedType}</span> enquiry has been logged. Piyush
-          will get back to you shortly.
+        <h3 className="font-display text-2xl font-bold text-[#F4F0E8]">
+          Enquiry Prepared
+        </h3>
+        <p className="text-sm text-[#A5A096] max-w-md mx-auto">
+          Your <span className="text-[#D6A45F]">{selectedType}</span> brief is validated and ready.
+          Click below to send it directly via your email client to{' '}
+          <span className="text-[#F4F0E8]">gawadepiyush07@gmail.com</span>.
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setFormData({ name: '', email: '', budget: '', message: '' });
-          }}
-          className="mt-4 px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 font-mono text-xs text-[#F1DBA0] transition-colors cursor-pointer"
-        >
-          Send Another Message
-        </button>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a
+            href={`mailto:gawadepiyush07@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`}
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#D6A45F] text-[#0B0B0A] font-semibold text-xs uppercase tracking-wider"
+          >
+            Open in Email App
+            <Send className="w-3.5 h-3.5" />
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setFormData({ name: '', email: '', budget: '', message: '' });
+            }}
+            className="px-5 py-2.5 rounded-full bg-[#1C1A16] border border-[rgba(214,164,95,0.20)] font-mono text-xs text-[#A5A096] hover:text-[#F4F0E8] transition-colors cursor-pointer"
+          >
+            Edit / New Enquiry
+          </button>
+        </div>
       </div>
     );
   }
@@ -54,7 +69,7 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label className="block font-mono text-xs uppercase tracking-wider text-[#F1DBA0] mb-3">
+        <label className="block font-mono text-xs uppercase tracking-wider text-[#D6A45F] mb-3">
           Project Type *
         </label>
         <div className="flex flex-wrap gap-2">
@@ -67,8 +82,8 @@ export default function ContactForm() {
                 onClick={() => setSelectedType(type)}
                 className={`px-3.5 py-2 rounded-lg font-mono text-xs border transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#F5A039] text-[#0B0A09] border-[#F5A039] font-semibold'
-                    : 'bg-[#1B1815] text-[#9E9389] border-white/10 hover:text-[#F5EFE6]'
+                    ? 'bg-[#D6A45F] text-[#0B0B0A] border-[#D6A45F] font-semibold'
+                    : 'bg-[#1C1A16] text-[#A5A096] border-[rgba(214,164,95,0.20)] hover:text-[#F4F0E8]'
                 }`}
               >
                 {type}
@@ -80,59 +95,59 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block font-mono text-xs text-[#9E9389] mb-1.5">Name *</label>
+          <label className="block font-mono text-xs text-[#A5A096] mb-1.5">Name *</label>
           <input
             type="text"
             required
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="Your full name"
-            className="w-full px-4 py-3 rounded-xl bg-[#0B0A09] border border-white/10 focus:border-[#F5A039] focus:outline-none text-sm text-[#F5EFE6] placeholder:text-[#9E9389]/50"
+            className="w-full px-4 py-3 rounded-xl bg-[#0B0B0A] border border-[rgba(214,164,95,0.20)] focus:border-[#D6A45F] focus:outline-none text-sm text-[#F4F0E8] placeholder:text-[#A5A096]/50"
           />
         </div>
         <div>
-          <label className="block font-mono text-xs text-[#9E9389] mb-1.5">Email *</label>
+          <label className="block font-mono text-xs text-[#A5A096] mb-1.5">Email *</label>
           <input
             type="email"
             required
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="you@studio.com"
-            className="w-full px-4 py-3 rounded-xl bg-[#0B0A09] border border-white/10 focus:border-[#F5A039] focus:outline-none text-sm text-[#F5EFE6] placeholder:text-[#9E9389]/50"
+            className="w-full px-4 py-3 rounded-xl bg-[#0B0B0A] border border-[rgba(214,164,95,0.20)] focus:border-[#D6A45F] focus:outline-none text-sm text-[#F4F0E8] placeholder:text-[#A5A096]/50"
           />
         </div>
       </div>
 
       <div>
-        <label className="block font-mono text-xs text-[#9E9389] mb-1.5">
-          Budget (Optional)
+        <label className="block font-mono text-xs text-[#A5A096] mb-1.5">
+          Budget Range (Optional)
         </label>
         <input
           type="text"
           value={formData.budget}
           onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
           placeholder="e.g., $1,000 – $3,000 / Project Retainer"
-          className="w-full px-4 py-3 rounded-xl bg-[#0B0A09] border border-white/10 focus:border-[#F5A039] focus:outline-none text-sm text-[#F5EFE6] placeholder:text-[#9E9389]/50"
+          className="w-full px-4 py-3 rounded-xl bg-[#0B0B0A] border border-[rgba(214,164,95,0.20)] focus:border-[#D6A45F] focus:outline-none text-sm text-[#F4F0E8] placeholder:text-[#A5A096]/50"
         />
       </div>
 
       <div>
-        <label className="block font-mono text-xs text-[#9E9389] mb-1.5">Message *</label>
+        <label className="block font-mono text-xs text-[#A5A096] mb-1.5">Message *</label>
         <textarea
           rows={4}
           required
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           placeholder="Tell me about your project, deliverables, and timeline..."
-          className="w-full px-4 py-3 rounded-xl bg-[#0B0A09] border border-white/10 focus:border-[#F5A039] focus:outline-none text-sm text-[#F5EFE6] placeholder:text-[#9E9389]/50 resize-none"
+          className="w-full px-4 py-3 rounded-xl bg-[#0B0B0A] border border-[rgba(214,164,95,0.20)] focus:border-[#D6A45F] focus:outline-none text-sm text-[#F4F0E8] placeholder:text-[#A5A096]/50 resize-none"
         />
       </div>
 
       <button
         type="submit"
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#F5A039] to-[#DE6828] text-[#0B0A09] font-semibold text-sm hover:brightness-110 transition-all cursor-pointer"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#D6A45F] to-[#B9784D] text-[#0B0B0A] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:brightness-110 transition-all cursor-pointer"
       >
-        Send Message
+        Send Enquiry
         <Send className="w-4 h-4" />
       </button>
     </form>
