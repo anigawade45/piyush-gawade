@@ -5,8 +5,14 @@ import CustomCursor from './components/CustomCursor';
 import ThemeSwitch3D from './components/ThemeSwitch3D';
 import { ThemeProvider } from './context/ThemeContext';
 import Home from './pages/Home';
+import SectionPage from './pages/SectionPage';
 import ProjectDetails from './pages/ProjectDetails';
 import ContactPage from './pages/ContactPage';
+import NotFound from './pages/NotFound';
+import About from './sections/About';
+import Expertise from './sections/Expertise';
+import Portfolio from './sections/Portfolio';
+import Software from './sections/Software';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -22,9 +28,41 @@ function AnimatedRoutes() {
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
+          <Route
+            path="/about"
+            element={
+              <SectionPage>
+                <About />
+              </SectionPage>
+            }
+          />
+          <Route
+            path="/expertise"
+            element={
+              <SectionPage>
+                <Expertise />
+              </SectionPage>
+            }
+          />
+          <Route
+            path="/portfolio"
+            element={
+              <SectionPage>
+                <Portfolio />
+              </SectionPage>
+            }
+          />
+          <Route
+            path="/tools"
+            element={
+              <SectionPage>
+                <Software />
+              </SectionPage>
+            }
+          />
           <Route path="/project/:slug" element={<ProjectDetails />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
     </AnimatePresence>
