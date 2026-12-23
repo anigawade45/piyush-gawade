@@ -4,9 +4,9 @@ export default function Software() {
   return (
     <section
       id="tools"
-      className="relative py-28 lg:py-36 bg-[#141310] border-t border-[rgba(214,164,95,0.20)]"
+      className="relative py-16 sm:py-24 lg:py-36 bg-[#141310] border-t border-[rgba(214,164,95,0.20)]"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 space-y-14">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 space-y-10 sm:space-y-14">
         <div className="max-w-2xl">
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F4F0E8] leading-[1.04]">
             The Digital{' '}

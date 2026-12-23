@@ -38,7 +38,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative pt-24 lg:pt-28 pb-8 bg-[#0B0B0A] border-t border-[rgba(214,164,95,0.20)] overflow-x-clip"
+      className="relative pt-16 sm:pt-24 lg:pt-28 pb-8 bg-[#0B0B0A] border-t border-[rgba(214,164,95,0.20)] overflow-x-clip"
     >
       {/* Subtle blueprint grid + warm ambient light */}
       <div className="absolute inset-0 viewport-grid opacity-55 pointer-events-none" />
@@ -47,7 +47,7 @@ export default function Contact() {
         className="pointer-events-none absolute left-[10%] top-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(214,164,95,0.08)_0%,transparent_70%)]"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
           {/* Left Column — Editorial CTA + Real Social Links */}
           <div className="lg:col-span-5 space-y-8">

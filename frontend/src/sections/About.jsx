@@ -70,7 +70,7 @@ export default function About() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative py-24 lg:py-28 bg-[#141310] border-t border-[rgba(214,164,95,0.18)] overflow-x-clip"
+      className="relative py-16 sm:py-24 lg:py-28 bg-[#141310] border-t border-[rgba(214,164,95,0.18)] overflow-x-clip"
     >
       {/* Subtle architectural blueprint grid */}
       <div className="absolute inset-0 viewport-grid opacity-70 pointer-events-none" />
@@ -89,7 +89,7 @@ export default function About() {
         className="pointer-events-none absolute right-[6%] top-40 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(214,164,95,0.1)_0%,rgba(185,120,77,0.03)_42%,transparent_72%)]"
       />
 
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         {/* Left Column — Editorial Intro + Resume Timeline */}
         <div className="lg:col-span-7 space-y-8">
           <div className="space-y-4">
@@ -167,7 +167,7 @@ export default function About() {
 
         {/* Right Column — Stable / Sticky Layered Portrait */}
         <div className="lg:col-span-5 lg:sticky lg:top-24 self-start flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-[380px]">
+          <div className="relative w-full max-w-[320px] sm:max-w-[380px]">
             {/* Large transparent PG monogram behind the portrait */}
             <div
               aria-hidden="true"

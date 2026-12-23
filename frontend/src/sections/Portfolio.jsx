@@ -31,8 +31,8 @@ export default function Portfolio() {
       className="relative bg-[#0B0B0A] border-t border-[rgba(214,164,95,0.20)]"
     >
       {/* Full-Page Selected Works Heading + Edge-to-Edge Passage Gallery */}
-      <div className="h-screen min-h-[620px] flex flex-col pt-20 sm:pt-22">
-        <div className="max-w-7xl w-full mx-auto px-6 lg:px-10 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3 shrink-0">
+      <div className="min-h-[82svh] lg:h-screen lg:min-h-[620px] flex flex-col pt-20 sm:pt-22">
+        <div className="max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-10 pb-4 sm:pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 shrink-0">
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F4F0E8] leading-[1.0]">
             Selected{' '}
             <span className="font-editorial italic font-semibold gradient-text-gold">
@@ -51,7 +51,7 @@ export default function Portfolio() {
       </div>
 
       {/* Featured 3D Visualization Showreel */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-24">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
         <div className="rounded-2xl overflow-hidden bg-[#141310] border border-[rgba(214,164,95,0.20)] sunset-border-glow">
           <div className="px-6 py-4 border-b border-[rgba(214,164,95,0.20)] flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-wider text-[#D6A45F]">

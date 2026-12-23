@@ -163,12 +163,12 @@ export default function PassageGallery({ items = [] }) {
         onMouseLeave={() => {
           hoveredRef.current = false;
         }}
-        className="relative h-full min-h-[480px] w-full overflow-hidden bg-[#070706] border-y border-[rgba(214,164,95,0.20)] select-none cursor-grab active:cursor-grabbing"
+        className="relative h-full min-h-[380px] sm:min-h-[480px] w-full overflow-hidden bg-[#070706] border-y border-[rgba(214,164,95,0.20)] select-none cursor-grab active:cursor-grabbing"
         style={{ perspective: '420px', perspectiveOrigin: '50% 50%' }}
       >
-        {/* 4-Wall Rectangular 3D Tunnel */}
+        {/* 4-Wall Rectangular 3D Tunnel (responsive scale for mobile/tablet) */}
         <div
-          className="absolute left-1/2 top-1/2"
+          className="absolute left-1/2 top-1/2 scale-[0.58] sm:scale-[0.82] lg:scale-100"
           style={{
             width: 0,
             height: 0,
@@ -303,9 +303,9 @@ export default function PassageGallery({ items = [] }) {
         />
 
         {/* Subtle Floating Controls */}
-        <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-4 pointer-events-none">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A5A096]/80">
-            Scroll or Drag to Glide · Click Any Frame to View
+        <div className="absolute bottom-3.5 left-4 right-4 sm:left-5 sm:right-5 flex items-center justify-between gap-3 pointer-events-none">
+          <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#A5A096]/80 truncate">
+            <span className="hidden sm:inline">Scroll or Drag to Glide · </span>Tap Any Frame to View
           </span>
           <button
             type="button"
@@ -335,7 +335,7 @@ export default function PassageGallery({ items = [] }) {
                 exit={{ scale: 0.9, opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 290, damping: 28 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-[86%] sm:w-[64%] max-w-[680px] aspect-[16/10] rounded-xl overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.88)] cursor-default bg-[#141310]"
+                className="relative w-[92%] sm:w-[68%] max-w-[680px] aspect-[16/10] rounded-xl overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.88)] cursor-default bg-[#141310]"
               >
                 {selectedProject.coverImage ? (
                   <img

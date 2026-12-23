@@ -111,9 +111,9 @@ export default function Expertise() {
   return (
     <section
       id="expertise"
-      className="relative py-28 lg:py-36 bg-[#0B0B0A] border-t border-[rgba(214,164,95,0.20)] viewport-grid"
+      className="relative py-16 sm:py-24 lg:py-36 bg-[#0B0B0A] border-t border-[rgba(214,164,95,0.20)] viewport-grid"
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-10">
         <div className="max-w-2xl mb-14">
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F4F0E8] leading-[1.04]">
             Where Art Meets{' '}
