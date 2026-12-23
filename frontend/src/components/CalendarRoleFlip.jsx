@@ -54,15 +54,15 @@ export default function CalendarRoleFlip() {
       {/* Stacked backing paper sheets for physical depth */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-2.5 -bottom-2.5 top-6 rounded-2xl bg-[#CFC7B9] shadow-2xl"
+        className="calendar-flip-sheet-back-1 absolute inset-x-2.5 -bottom-2.5 top-6 rounded-2xl bg-[#CFC7B9] shadow-2xl transition-colors duration-300"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-1.5 -bottom-1.5 top-5 rounded-2xl bg-[#E1DACB]"
+        className="calendar-flip-sheet-back-2 absolute inset-x-1.5 -bottom-1.5 top-5 rounded-2xl bg-[#E1DACB] transition-colors duration-300"
       />
 
       {/* Active Flipping Calendar Page */}
-      <div className="relative z-10 h-[78px] sm:h-[104px] rounded-2xl overflow-hidden bg-[#F4F0E8] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.8)] border border-black/10">
+      <div className="calendar-flip-card relative z-10 h-[78px] sm:h-[104px] rounded-2xl overflow-hidden bg-[#F4F0E8] shadow-[0_18px_40px_-10px_rgba(0,0,0,0.8)] border border-black/10 transition-colors duration-300">
         {/* Punched spiral holes */}
         <div
           aria-hidden="true"
@@ -71,7 +71,7 @@ export default function CalendarRoleFlip() {
           {RINGS.map((ring) => (
             <span
               key={ring}
-              className="w-2.5 h-2.5 rounded-full bg-[#141310] shadow-inner"
+              className="calendar-flip-hole w-2.5 h-2.5 rounded-full bg-[#141310] shadow-inner transition-colors duration-300"
             />
           ))}
         </div>
@@ -96,13 +96,13 @@ export default function CalendarRoleFlip() {
               transformOrigin: 'top center',
               backfaceVisibility: 'hidden',
             }}
-            className="absolute inset-0 flex flex-col justify-center px-4 sm:px-7 pt-5 bg-gradient-to-b from-[#FAF7F2] via-[#F4F0E8] to-[#EAE3D5]"
+            className="calendar-flip-page absolute inset-0 flex flex-col justify-center px-4 sm:px-7 pt-5 bg-gradient-to-b from-[#FAF7F2] via-[#F4F0E8] to-[#EAE3D5]"
           >
-            <span className="font-display font-bold text-[clamp(1.18rem,4.6vw,2.15rem)] leading-tight tracking-[-0.03em] text-[#0B0B0A] whitespace-nowrap truncate">
+            <span className="calendar-flip-title font-display font-bold text-[clamp(1.18rem,4.6vw,2.15rem)] leading-tight tracking-[-0.03em] text-[#0B0B0A] whitespace-nowrap truncate">
               {ROLES[index]}
             </span>
 
-            <span className="absolute bottom-2.5 right-4 font-mono text-[10px] tracking-wider text-[#6E675E]">
+            <span className="calendar-flip-counter absolute bottom-2.5 right-4 font-mono text-[10px] tracking-wider text-[#6E675E]">
               {formattedIndex}
             </span>
           </motion.div>

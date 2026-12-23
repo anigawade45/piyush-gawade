@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import gsap from 'gsap';
-import { ArrowDownRight, Box, Grid, Sparkles } from 'lucide-react';
+import { ArrowDownRight, Box, Grid, Sparkles, Sun, CloudRain, Snowflake } from 'lucide-react';
 import MagneticButton from '../components/MagneticButton';
 import CalendarRoleFlip from '../components/CalendarRoleFlip';
 
@@ -10,6 +10,12 @@ const VIEWPORT_MODES = [
   { id: 'lit', label: 'Lit Render', icon: Sparkles },
   { id: 'clay', label: 'Clay', icon: Box },
   { id: 'wireframe', label: 'Wireframe', icon: Grid },
+];
+
+const SEASONS = [
+  { id: 'summer', label: 'Summer', icon: Sun },
+  { id: 'rainy', label: 'Rainy', icon: CloudRain },
+  { id: 'winter', label: 'Winter', icon: Snowflake },
 ];
 
 const SPECIALTIES = [
@@ -23,6 +29,7 @@ const SPECIALTIES = [
 
 export default function Hero() {
   const [viewMode, setViewMode] = useState('wireframe');
+  const [season, setSeason] = useState('summer');
   const contentRef = useRef(null);
 
   useEffect(() => {
@@ -48,7 +55,7 @@ export default function Hero() {
     >
       {/* Lazy-Loaded Real-Time 3D WebGL Viewport */}
       <Suspense fallback={<div className="absolute inset-0 bg-[#0B0B0A]" />}>
-        <HeroScene viewMode={viewMode} />
+        <HeroScene viewMode={viewMode} season={season} />
       </Suspense>
 
       {/* Soft studio key-light ambient glow & readability gradient */}
@@ -56,8 +63,33 @@ export default function Hero() {
       <div className="hero-readability-gradient absolute inset-0 bg-gradient-to-r from-[#0B0B0A]/94 via-[#0B0B0A]/62 to-transparent pointer-events-none z-[1]" />
       <div className="hero-bottom-gradient absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#141310] via-[#0B0B0A]/80 to-transparent pointer-events-none z-[1]" />
 
-      {/* Top Right Compact Mode Switcher */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-10 flex items-center justify-center sm:justify-end">
+      {/* Top Right Compact Mode & Season Switchers */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-6 lg:px-10 flex flex-wrap items-center justify-center sm:justify-end gap-2">
+        {/* Season Environment Switcher */}
+        <div className="hero-stagger flex items-center gap-0.5 p-1 rounded-full bg-[#141310]/88 backdrop-blur-md border border-[rgba(214,164,95,0.20)]">
+          {SEASONS.map((s) => {
+            const Icon = s.icon;
+            const active = season === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setSeason(s.id)}
+                className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#D6A45F] text-[#0B0B0A] font-semibold'
+                    : 'text-[#A5A096] hover:text-[#F4F0E8]'
+                }`}
+              >
+                <Icon className="w-3 h-3" />
+                {s.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Render Mode Switcher */}
         <div className="hero-stagger flex items-center gap-0.5 p-1 rounded-full bg-[#141310]/88 backdrop-blur-md border border-[rgba(214,164,95,0.20)]">
           {VIEWPORT_MODES.map((mode) => {
             const Icon = mode.icon;

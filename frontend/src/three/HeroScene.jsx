@@ -3,11 +3,24 @@ import * as THREE from 'three';
 import FloatingModel from './FloatingModel';
 import ModelLoader from './ModelLoader';
 import SceneLights from './SceneLights';
+import SeasonEffects from './SeasonEffects';
 import WebGLErrorBoundary from '../components/WebGLErrorBoundary';
 import { useTheme } from '../hooks/useTheme';
 
 // Set to '/models/hero-model.glb' once Piyush exports his Blender model into `public/models/hero-model.glb`
 const HERO_GLB_URL = null;
+
+const DARK_SEASON_BG = {
+  summer: '#0D0B09',
+  rainy: '#090D12',
+  winter: '#0B1016',
+};
+
+const LIGHT_SEASON_BG = {
+  summer: '#F5EFE4',
+  rainy: '#DCE4EC',
+  winter: '#EBF1F7',
+};
 
 function CameraRig() {
   useFrame((state, delta) => {
@@ -25,9 +38,12 @@ function CameraRig() {
   return null;
 }
 
-export default function HeroScene({ viewMode = 'wireframe' }) {
+export default function HeroScene({ viewMode = 'wireframe', season = 'summer' }) {
   const { theme } = useTheme();
-  const bg = theme === 'light' ? '#F5F1EA' : '#0B0B0A';
+  const isLight = theme === 'light';
+  const bg = isLight
+    ? LIGHT_SEASON_BG[season] || LIGHT_SEASON_BG.summer
+    : DARK_SEASON_BG[season] || DARK_SEASON_BG.summer;
 
   return (
     <WebGLErrorBoundary>
@@ -36,15 +52,20 @@ export default function HeroScene({ viewMode = 'wireframe' }) {
           shadows
           dpr={[1, 2]}
           camera={{ position: [0.35, 0.85, 7.9], fov: 38 }}
-          gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.12 }}
+          gl={{
+            antialias: true,
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: isLight ? 1.0 : 1.12,
+          }}
         >
           <CameraRig />
           <color attach="background" args={[bg]} />
-          <fog attach="fog" args={[bg, 9, 19]} />
-          <SceneLights viewMode={viewMode} />
+          <fog attach="fog" args={isLight ? [bg, 13.5, 26] : [bg, 9, 19]} />
+          <SceneLights viewMode={viewMode} season={season} isLight={isLight} />
+          <SeasonEffects season={season} isLight={isLight} />
           <ModelLoader
             url={HERO_GLB_URL}
-            fallback={<FloatingModel viewMode={viewMode} />}
+            fallback={<FloatingModel viewMode={viewMode} season={season} />}
           />
         </Canvas>
       </div>

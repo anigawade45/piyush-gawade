@@ -102,7 +102,7 @@ export default function About() {
 
             <p className="about-timeline-item text-[#A5A096] text-sm sm:text-[15px] leading-[1.78] max-w-[560px]">
               A passionate 3D Artist with{' '}
-              <span className="text-[#F4F0E8] font-medium">3 years of experience</span> in 3D
+              <span className="text-[#F4F0E8] font-semibold">3.5 years of experience</span> in 3D
               modeling, texturing, lighting, and rendering. Creative and detail-oriented, focused
               on transforming ideas into realistic and visually engaging 3D artwork.
             </p>
