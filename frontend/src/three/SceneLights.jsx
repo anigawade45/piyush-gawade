@@ -16,16 +16,16 @@ const SEASON_LIGHTS = {
     envIntensity: 1.15,
   },
   rainy: {
-    ambient: '#8CA3BA',
-    ambientIntensity: 0.32,
-    key: '#9BB7D4',
-    keyIntensity: 2.2,
-    rim: '#4A739E',
-    rimIntensity: 13,
-    fill: '#7591AD',
-    fillIntensity: 6,
-    envPreset: 'night',
-    envIntensity: 0.45,
+    ambient: '#B7C9DB',
+    ambientIntensity: 0.68,
+    key: '#C8DCEF',
+    keyIntensity: 3.1,
+    rim: '#7FA9D4',
+    rimIntensity: 15,
+    fill: '#9CB8D4',
+    fillIntensity: 12,
+    envPreset: 'city',
+    envIntensity: 0.95,
   },
   winter: {
     ambient: '#DDE9F5',
@@ -62,7 +62,15 @@ export default function SceneLights({ viewMode = 'lit', season = 'summer', isLig
   return (
     <>
       <ambientLight
-        intensity={isClay ? 0.55 : isLight ? cfg.ambientIntensity * 0.72 : cfg.ambientIntensity}
+        intensity={
+          isClay
+            ? 0.55
+            : isLight
+              ? season === 'rainy'
+                ? cfg.ambientIntensity * 1.15
+                : cfg.ambientIntensity * 0.78
+              : cfg.ambientIntensity
+        }
         color={isClay ? '#F4F0E8' : cfg.ambient}
       />
 

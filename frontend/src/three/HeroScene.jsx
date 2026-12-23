@@ -1,3 +1,4 @@
+import { useRef, useEffect } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import FloatingModel from './FloatingModel';
@@ -22,12 +23,16 @@ const LIGHT_SEASON_BG = {
   winter: '#EBF1F7',
 };
 
-function CameraRig() {
+function CameraRig({ dragRef }) {
   useFrame((state, delta) => {
     const t = state.clock.elapsedTime;
-    const targetX = 0.35 + Math.sin(t * 0.2) * 0.3 + state.pointer.x * 0.4;
-    const targetY = 0.85 + Math.cos(t * 0.16) * 0.12 + state.pointer.y * 0.2;
-    const targetZ = 7.9 + Math.sin(t * 0.14) * 0.2;
+    const isDragging = dragRef.current?.isDragging;
+    const pointerX = isDragging ? 0 : state.pointer.x;
+    const pointerY = isDragging ? 0 : state.pointer.y;
+
+    const targetX = 0.35 + Math.sin(t * 0.2) * 0.22 + pointerX * 0.28;
+    const targetY = 0.85 + Math.cos(t * 0.16) * 0.1 + pointerY * 0.16;
+    const targetZ = 7.9 + Math.sin(t * 0.14) * 0.18;
 
     state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetX, delta * 1.4);
     state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetY, delta * 1.4);
@@ -38,16 +43,69 @@ function CameraRig() {
   return null;
 }
 
-export default function HeroScene({ viewMode = 'wireframe', season = 'summer' }) {
+export default function HeroScene({ viewMode = 'lit', season = 'summer' }) {
   const { theme } = useTheme();
   const isLight = theme === 'light';
   const bg = isLight
     ? LIGHT_SEASON_BG[season] || LIGHT_SEASON_BG.summer
     : DARK_SEASON_BG[season] || DARK_SEASON_BG.summer;
 
+  const containerRef = useRef(null);
+  const dragRef = useRef({
+    isDragging: false,
+    hasInteracted: false,
+    lastX: 0,
+    targetY: -0.5,
+    velocity: 0,
+  });
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return undefined;
+
+    const onPointerDown = (e) => {
+      // Only start drag with primary mouse button or touch
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragRef.current.isDragging = true;
+      dragRef.current.hasInteracted = true;
+      dragRef.current.lastX = e.clientX;
+      dragRef.current.velocity = 0;
+    };
+
+    const onPointerMove = (e) => {
+      if (!dragRef.current.isDragging) return;
+      const dx = e.clientX - dragRef.current.lastX;
+      dragRef.current.lastX = e.clientX;
+      const deltaRot = dx * 0.0085;
+      dragRef.current.targetY += deltaRot;
+      dragRef.current.velocity = deltaRot;
+    };
+
+    const onPointerUp = () => {
+      dragRef.current.isDragging = false;
+    };
+
+    el.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+
+    return () => {
+      el.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+    };
+  }, []);
+
   return (
     <WebGLErrorBoundary>
-      <div className="absolute inset-0 z-0 pointer-events-none lg:pointer-events-auto">
+      <div
+        ref={containerRef}
+        style={{ touchAction: 'pan-y' }}
+        className="absolute inset-0 z-0 pointer-events-auto cursor-grab active:cursor-grabbing select-none"
+        aria-label="Interactive 3D building scene. Drag left or right to rotate 360 degrees."
+      >
         <Canvas
           shadows
           dpr={[1, 2]}
@@ -58,14 +116,14 @@ export default function HeroScene({ viewMode = 'wireframe', season = 'summer' })
             toneMappingExposure: isLight ? 1.0 : 1.12,
           }}
         >
-          <CameraRig />
+          <CameraRig dragRef={dragRef} />
           <color attach="background" args={[bg]} />
           <fog attach="fog" args={isLight ? [bg, 13.5, 26] : [bg, 9, 19]} />
           <SceneLights viewMode={viewMode} season={season} isLight={isLight} />
           <SeasonEffects season={season} isLight={isLight} />
           <ModelLoader
             url={HERO_GLB_URL}
-            fallback={<FloatingModel viewMode={viewMode} season={season} />}
+            fallback={<FloatingModel viewMode={viewMode} season={season} dragRef={dragRef} />}
           />
         </Canvas>
       </div>

@@ -797,7 +797,7 @@ function ArchTree({ position, scale = 1, viewMode, variant = 0, season = 'summer
   const foliagePalette = useMemo(() => {
     if (isClay) return ['#C4BBB0', '#CCC3B8', '#D4CCC1', '#DBD4C9'];
     if (isWinter) return ['#A8B9C7', '#BCCBD8', '#D2DEE9', '#E6EEF6'];
-    if (isRainy) return ['#182A22', '#1F352B', '#274236', '#315243'];
+    if (isRainy) return ['#244033', '#2E4F3E', '#39604B', '#457258'];
     return isPine
       ? ['#2F4026', '#3A4F2F', '#465F37', '#547040']
       : ['#3A4A2B', '#485C35', '#586F3F', '#6B8249'];
@@ -1171,7 +1171,7 @@ function FloorStage({ progress, start, end, baseY, children }) {
   );
 }
 
-export default function FloatingModel({ viewMode = 'wireframe', season = 'summer' }) {
+export default function FloatingModel({ viewMode = 'lit', season = 'summer', dragRef = null }) {
   const buildingRef = useRef(null);
   const progressRef = useRef(0);
 
@@ -1227,13 +1227,35 @@ export default function FloatingModel({ viewMode = 'wireframe', season = 'summer
     }
 
     if (buildingRef.current) {
-      const targetRotY = -0.5 + Math.sin(t * 0.2) * 0.18 + state.pointer.x * 0.2;
-      const targetRotX = 0.04 - state.pointer.y * 0.07;
-      buildingRef.current.rotation.y = THREE.MathUtils.lerp(
-        buildingRef.current.rotation.y,
-        targetRotY,
-        delta * 2.0
-      );
+      if (dragRef?.current) {
+        if (!dragRef.current.isDragging) {
+          // Smooth inertia coasting after releasing the drag
+          if (Math.abs(dragRef.current.velocity) > 0.0001) {
+            dragRef.current.targetY += dragRef.current.velocity;
+            dragRef.current.velocity *= Math.pow(0.92, delta * 60);
+          } else {
+            dragRef.current.velocity = 0;
+          }
+          // Gentle idle sway only before the user has manually dragged the model
+          if (!dragRef.current.hasInteracted) {
+            dragRef.current.targetY = -0.5 + Math.sin(t * 0.2) * 0.14;
+          }
+        }
+        buildingRef.current.rotation.y = THREE.MathUtils.lerp(
+          buildingRef.current.rotation.y,
+          dragRef.current.targetY,
+          Math.min(1, delta * 9.0)
+        );
+      } else {
+        const targetRotY = -0.5 + Math.sin(t * 0.2) * 0.18 + state.pointer.x * 0.2;
+        buildingRef.current.rotation.y = THREE.MathUtils.lerp(
+          buildingRef.current.rotation.y,
+          targetRotY,
+          delta * 2.0
+        );
+      }
+
+      const targetRotX = 0.04 - state.pointer.y * 0.05;
       buildingRef.current.rotation.x = THREE.MathUtils.lerp(
         buildingRef.current.rotation.x,
         targetRotX,

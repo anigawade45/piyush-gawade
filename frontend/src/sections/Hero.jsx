@@ -28,7 +28,7 @@ const SPECIALTIES = [
 ];
 
 export default function Hero() {
-  const [viewMode, setViewMode] = useState('wireframe');
+  const [viewMode, setViewMode] = useState('lit');
   const [season, setSeason] = useState('summer');
   const contentRef = useRef(null);
 
